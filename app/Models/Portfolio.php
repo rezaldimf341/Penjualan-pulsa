@@ -2,25 +2,26 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Portfolio extends Model
 {
-    use HasFactory;
+    // ✅ Nama tabel (jika tidak mengikuti konvensi Laravel)
+    // protected $table = 'portfolios';
     
-    protected $table = 'portfolios';
-    
+    // ✅ Fields yang bisa di-mass-assign
     protected $fillable = [
         'title',
         'description',
-        'image',
         'price',
-        'is_active'
+        'image',
+        'category',
+        'is_active',
     ];
     
+    // ✅ Casting untuk tipe data
     protected $casts = [
+        'price' => 'decimal:2',
         'is_active' => 'boolean',
-        'price' => 'decimal:2'
     ];
 }

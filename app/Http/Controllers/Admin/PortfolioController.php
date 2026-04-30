@@ -9,12 +9,12 @@ use Illuminate\Support\Facades\Storage;
 
 class PortfolioController extends Controller
 {
-    public function index()
-    {
-        $portfolios = Portfolio::latest()->get();
-        return view('admin.portfolios.index', compact('portfolios'));
-    }
-
+   public function index()
+{
+    // Sesuaikan nama model & kolom dengan database Anda
+    $portfolios = \App\Models\Portfolio::latest()->paginate(15);
+    return view('admin.portfolios.index', compact('portfolios'));
+}
     public function create()
     {
         return view('admin.portfolios.create');
